@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador AP130</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        h1 { color: #333; }
+        .error { color: red; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1em; }
+        th, td { text-align: left; padding: 8px; border: 1px solid #ddd; }
+        th { background-color: #f2f2f2; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Clientes Conectados</h1>
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% elif clients %}
+        <table>
+            <thead>
+                <tr>
+                    <th>MAC Address</th>
+                    <th>IP Address</th>
+                    <th>Canal</th>
+                    <th>Potência (SNR)</th>
+                    <th>Tempo de Conexão</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                <tr>
+                    <td>{{ client.mac_addr }}</td>
+                    <td>{{ client.ip_addr }}</td>
+                    <td>{{ client.chan }}</td>
+                    <td>{{ client.power }}</td>
+                    <td>{{ client.a_time }}</td>
+                    <td>{{ client.state }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum cliente conectado.</p>
+    {% endif %}
+</body>
+</html>
